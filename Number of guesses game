@@ -1,0 +1,46 @@
+import java.util.Scanner;
+import java.util.Random;
+
+class Game {
+    public int number;
+    public int inputnumber;
+    public int noofguesses = 0;
+
+    public int getnoofguesses() {
+        return noofguesses;
+    }
+
+    public void setnoOfguesses(int noofguesses) {
+        this.noofguesses = noofguesses;
+    }
+
+    Game() {
+        Random rand = new Random();
+        this.number = rand.nextInt(100); // 0 to 99
+    }
+
+    void takeUserInput() {
+        System.out.println("Guess the number:");
+        Scanner sc = new Scanner(System.in);
+        inputnumber = sc.nextInt();
+    }
+
+    boolean isCorrectNumber() {
+        noofguesses++;
+
+        if (inputnumber == number) {
+            System.out.printf(
+                "Yes! You guessed it right.\nThe number was %d\nAttempts: %d\n",
+                number, noofguesses
+            );
+            return true;
+        } 
+        else if (inputnumber < number) {
+            System.out.println("Too low...");
+        } 
+        else {
+            System.out.println("Too high...");
+        }
+        return false;
+    }
+}
